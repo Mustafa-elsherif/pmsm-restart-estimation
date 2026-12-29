@@ -1,0 +1,7 @@
+,mae,mae,mae_10min,mae_10min,under_hot,under_hot,minutes_to_5C,minutes_to_5C,coverage,coverage,coverage_10min,coverage_10min,width,width
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+method,,,,,,,,,,,,,,
+ambient_start,8.79,5.5,28.3,12.55,18.71,14.92,49.13,43.09,,,,,,
+proposed,4.25,1.8,10.76,7.08,6.25,4.51,47.2,43.5,0.91,0.15,1.0,0.0,26.77,11.66
+ridge,3.85,2.16,6.21,5.36,3.45,2.55,59.76,75.1,0.97,0.09,0.82,0.32,21.78,0.0
+true_start,3.25,2.58,2.94,2.39,1.07,1.73,36.99,51.35,,,,,,

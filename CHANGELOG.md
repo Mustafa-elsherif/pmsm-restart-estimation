@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (29 December 2026)
+
+- The study that the weights come from is now part of this repository, in `study/`.
+- New name and address: `pmsm-restart-estimation`, in place of `pmsm-restart-demo`.
+
 ## 1.0.0 (24 December 2026)
 
 ### Added

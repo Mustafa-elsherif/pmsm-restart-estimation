@@ -7,7 +7,7 @@
 <p align="center"><b>أُعيد تشغيل المراقبة. كم تبلغ حرارة الدوّار؟</b></p>
 
 <p align="center">
-<a href="https://mustafa-elsherif.github.io/pmsm-restart-demo/#ar"><b>افتح المسجّل</b></a> &nbsp;
+<a href="https://mustafa-elsherif.github.io/pmsm-restart-estimation/#ar"><b>افتح المسجّل</b></a> &nbsp;
 <a href="README.md">English</a> &nbsp;
 <a href="embedded/">نسخة C للمتحكم</a> &nbsp;
 <a href="docs/model.md">النموذج</a>

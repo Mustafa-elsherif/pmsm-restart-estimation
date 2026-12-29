@@ -5,14 +5,15 @@
 <p align="center"><b>The monitor restarted. How hot is the rotor?</b></p>
 
 <p align="center">
-<a href="https://mustafa-elsherif.github.io/pmsm-restart-demo/"><b>Open the recorder</b></a> &nbsp;
+<a href="https://mustafa-elsherif.github.io/pmsm-restart-estimation/"><b>Open the recorder</b></a> &nbsp;
 <a href="README.ar.md">العربية</a> &nbsp;
 <a href="embedded/">C version for the controller</a> &nbsp;
-<a href="docs/model.md">The model</a>
+<a href="docs/model.md">The model</a> &nbsp;
+<a href="study/">The study behind it</a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Mustafa-elsherif/pmsm-restart-demo/actions/workflows/check.yml"><img src="https://github.com/Mustafa-elsherif/pmsm-restart-demo/actions/workflows/check.yml/badge.svg" alt="check"></a>
+<a href="https://github.com/Mustafa-elsherif/pmsm-restart-estimation/actions/workflows/check.yml"><img src="https://github.com/Mustafa-elsherif/pmsm-restart-estimation/actions/workflows/check.yml/badge.svg" alt="check"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-571a22" alt="MIT licence"></a>
 <img src="https://img.shields.io/badge/dependencies-none-1f6d7d" alt="No dependencies">
 </p>
@@ -40,6 +41,19 @@ Give the page a table with the columns `ambient, coolant, motor_speed, i_d, i_q,
 
 The log that ships with the page is invented by [`tools/made_up_drive.mjs`](tools/made_up_drive.mjs). It shows the format and proves nothing about accuracy, and the page says so.
 
+## How it was tested
+
+The weights were fitted on part of the [Paderborn bench recordings](https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature) and tried on recordings kept apart, cut at 30, 60 and 90 minutes as if the controller had just restarted. 36 restarts, mean values:
+
+| | Assume it starts cold | This model | Ridge regression |
+|---|---:|---:|---:|
+| Error in the first 10 minutes | 28.3 °C | 10.8 °C | **6.2 °C** |
+| Error over the whole run | 8.8 °C | 4.3 °C | **3.9 °C** |
+| True temperature inside the range, first 10 minutes | | **100%** | 82% |
+| True temperature inside the range, whole run | | 91% | 97% |
+
+Ridge regression is closer on average. It is also too sure of itself right after a restart, which is the moment that matters, and it cannot say how long to wait. The [study](study/) has the notebooks, the split, the results and the report.
+
 ## What is in the box
 
 | | |
@@ -49,6 +63,7 @@ The log that ships with the page is invented by [`tools/made_up_drive.mjs`](tool
 | [`log.mjs`](log.mjs) | Reading, averaging and saving tables |
 | [`recorder.mjs`](recorder.mjs), [`rotor.mjs`](rotor.mjs) | The paper, the pen and the motor's cross-section, drawn as SVG |
 | [`embedded/`](embedded/) | The same model in C99, with a header generated from `model.json` |
+| [`study/`](study/) | From raw recordings to the weights: nine notebooks, results, report and slides |
 | [`tests/`](tests/) | 23 tests of the model, the logs and the C code, and a person's walk through the page |
 
 ## Run it
